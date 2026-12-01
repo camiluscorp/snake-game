@@ -1383,3 +1383,134 @@
     animation: none;
   }
 }
+
+/* ========================================
+   INDICADOR DE NIVEL
+======================================== */
+
+.level-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+
+  padding-left: 16px;
+
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.level-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+
+  color: var(--color-score-label);
+}
+
+.level-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+
+  font-variant-numeric: tabular-nums;
+
+  color: var(--color-score-value);
+
+  animation: level-up 0.4s ease-out;
+}
+
+.level-progress {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.level-bar {
+  width: 12px;
+  height: 6px;
+
+  background-color: rgba(255, 255, 255, 0.18);
+
+  border-radius: 3px;
+
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.level-bar-active {
+  background-color: var(--color-trophy);
+
+  box-shadow: 0 0 6px rgba(252, 232, 178, 0.3);
+}
+
+.level-name {
+  font-size: 10px;
+  font-weight: 500;
+
+  color: var(--color-trophy);
+}
+
+/* Animación al subir de nivel */
+
+@keyframes level-up {
+
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.2);
+    color: var(--color-trophy);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+
+}
+
+/* ========================================
+   DISPOSITIVOS MOVILES
+======================================== */
+
+@media (max-width: 480px) {
+
+  .level-content {
+    padding-left: 10px;
+    gap: 5px;
+  }
+
+  .level-label {
+    font-size: 9px;
+  }
+
+  .level-value {
+    font-size: 26px;
+  }
+
+  .level-bar {
+    width: 9px;
+    height: 5px;
+  }
+
+  .level-name {
+    font-size: 9px;
+  }
+
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .level-value {
+    animation: none;
+  }
+
+  .level-bar {
+    transition: none;
+  }
+
+}

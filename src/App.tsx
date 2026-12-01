@@ -8,6 +8,9 @@ import GameOverDialog from "./components/GameOverDialog";
 import { useSnakeGame } from "./hooks/useSnakeGame";
 import { useSwipe } from "./hooks/useSwipe";
 
+import { getGameLevel } from "./utils/level.utils";
+import { GAME_LEVELS } from "./constants/level.constants";
+
 import "./App.css";
 
 function App() {
@@ -35,6 +38,10 @@ function App() {
 
   const isPaused = status === "paused";
   const isPlaying = status === "playing";
+
+  // Obtener el nivel actual del juego.
+
+  const currentLevel = getGameLevel(speed);
 
   // Mostrar el diálogo cuando perdemos la partida.
 
@@ -82,7 +89,7 @@ function App() {
 
       </header>
 
-      {/* Panel de puntuación */}
+      {/* Panel de puntuación y nivel */}
 
       <section className="game-info">
 
@@ -134,18 +141,52 @@ function App() {
 
         </div>
 
-        <div className="speed-content">
+        {/* Indicador de nivel */}
 
-          <span className="speed-label">
-            Intervalo
+        <div className="level-content">
+
+          <span className="level-label">
+            Nivel
           </span>
 
-          <span className="speed-value">
-            {speed}
+          <span
+            key={currentLevel.level}
+            className="level-value"
+          >
+            {String(currentLevel.level).padStart(2, "0")}
           </span>
 
-          <span className="speed-unit">
-            ms
+          {/* Indicador gráfico de progreso */}
+
+          <div
+            className="level-progress"
+            role="progressbar"
+            aria-label="Nivel de dificultad"
+            aria-valuemin={1}
+            aria-valuemax={GAME_LEVELS.length}
+            aria-valuenow={currentLevel.level}
+            aria-valuetext={currentLevel.name}
+          >
+
+            {GAME_LEVELS.map((item) => (
+
+              <span
+                key={item.level}
+                className={`level-bar ${
+                  item.level <= currentLevel.level
+                    ? "level-bar-active"
+                    : ""
+                }`}
+              />
+
+            ))}
+
+          </div>
+
+          {/* Nombre del nivel actual */}
+
+          <span className="level-name">
+            {currentLevel.name}
           </span>
 
         </div>
