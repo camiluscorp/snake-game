@@ -1,6 +1,9 @@
+import { useState } from "react";
+
 import GameBoard from "./components/GameBoard";
 import MobileControls from "./components/MobileControls";
 import GameInstructions from "./components/GameInstructions";
+import GameOverDialog from "./components/GameOverDialog";
 
 import { useSnakeGame } from "./hooks/useSnakeGame";
 import { useSwipe } from "./hooks/useSwipe";
@@ -8,6 +11,12 @@ import { useSwipe } from "./hooks/useSwipe";
 import "./App.css";
 
 function App() {
+
+  // Estado del diálogo de resultados.
+
+  const [dialogDismissed, setDialogDismissed] =
+    useState(false);
+
   const {
     snake,
     food,
@@ -27,11 +36,30 @@ function App() {
   const isPaused = status === "paused";
   const isPlaying = status === "playing";
 
+  // Mostrar el diálogo cuando perdemos la partida.
+
+  const showGameOverDialog =
+    status === "gameover" && !dialogDismissed;
+
   // Eventos táctiles del tablero.
+
   const swipeHandlers = useSwipe(
     changeDirection,
     isPlaying
   );
+
+  // Iniciar o reiniciar la partida.
+
+  const handleStartGame = () => {
+    setDialogDismissed(false);
+    startGame();
+  };
+
+  // Cerrar el diálogo de resultados.
+
+  const handleCloseDialog = () => {
+    setDialogDismissed(true);
+  };
 
   return (
     <main className="app">
@@ -135,20 +163,12 @@ function App() {
           isPlaying ? "board-playing" : ""
         }`}
         {...swipeHandlers}
-      ></div>
-
-      {/* Tablero con eventos táctiles */}
-
-      <div
-        className={`board-container ${
-          isPlaying ? "board-playing" : ""
-        }`}
-        {...swipeHandlers}
       >
 
         <GameBoard
           snake={snake}
           food={food}
+          score={score}
         />
 
         {/* Estados del juego */}
@@ -238,7 +258,7 @@ function App() {
               ? "button-success"
               : "button-danger"
           }`}
-          onClick={startGame}
+          onClick={handleStartGame}
         >
           <span
             className="button-icon"
@@ -287,13 +307,21 @@ function App() {
         disabled={!isPlaying}
       />
 
-      
       {/* Pie de página */}
 
       <footer className="game-footer">
         © {new Date().getFullYear()} Camilus Corp
         {" · "}Snake Game
       </footer>
+
+      {/* Diálogo de resultados de la partida */}
+
+      <GameOverDialog
+        open={showGameOverDialog}
+        score={score}
+        onRestart={handleStartGame}
+        onClose={handleCloseDialog}
+      />
 
     </main>
   );

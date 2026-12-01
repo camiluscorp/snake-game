@@ -889,3 +889,497 @@
     font-size: 11px;
   }
 }
+
+/* ========================================
+   TABLERO ANIMADO
+======================================== */
+
+.game-board-svg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  aspect-ratio: 1 / 1;
+
+  background-color: #e7f0df;
+
+  border: 1px solid #c6d9be;
+  border-radius: 14px;
+
+  overflow: hidden;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ========================================
+   SERPIENTE
+======================================== */
+
+.animated-snake {
+  pointer-events: none;
+}
+
+/* ========================================
+   ANIMACION DE LA LENGUA
+======================================== */
+
+.snake-tongue {
+  transform-origin: 9px 0;
+  animation: tongue-flick 1.8s infinite;
+}
+
+@keyframes tongue-flick {
+  0%, 65%, 100% {
+    transform: scaleX(0.1);
+    opacity: 0;
+  }
+
+  70%, 85% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  77%, 92% {
+    transform: scaleX(0.4);
+    opacity: 0.6;
+  }
+}
+
+/* ========================================
+   ANIMACION DE LOS ANIMALES
+======================================== */
+
+.food-character {
+  pointer-events: none;
+
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: food-bounce 1.4s ease-in-out infinite;
+}
+
+@keyframes food-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+/* ========================================
+   PAUSAR ANIMACIONES
+======================================== */
+
+.board-container:not(.board-playing)
+.snake-tongue,
+
+.board-container:not(.board-playing)
+.food-character {
+  animation-play-state: paused;
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .snake-tongue,
+  .food-character {
+    animation: none;
+  }
+}
+
+/* ========================================
+   DIALOGO DE FIN DE PARTIDA
+======================================== */
+
+.game-over-dialog {
+  width: calc(100% - 32px);
+  max-width: 400px;
+
+  max-height: 90vh;
+  max-height: 90dvh;
+
+  margin: auto;
+  padding: 0;
+
+  background-color: var(--color-surface);
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+
+  box-shadow: 0 20px 80px rgba(36, 59, 83, 0.25);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.game-over-dialog::backdrop {
+  background-color: rgba(36, 59, 83, 0.55);
+  backdrop-filter: blur(5px);
+}
+
+.game-over-dialog[open] {
+  animation: dialog-enter 0.25s ease-out;
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  padding: 24px;
+}
+
+/* ========================================
+   ENCABEZADO
+======================================== */
+
+.dialog-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  text-align: center;
+}
+
+.dialog-status-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 56px;
+  height: 56px;
+
+  background-color: var(--color-danger);
+  color: var(--color-danger-text);
+
+  border-radius: 50%;
+}
+
+.dialog-status-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.dialog-header h2 {
+  margin: 0;
+
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.dialog-header p {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  color: var(--color-muted);
+}
+
+/* ========================================
+   PUNTUACION FINAL
+======================================== */
+
+.dialog-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  padding: 20px;
+
+  background: linear-gradient(
+    135deg,
+    var(--blue-900),
+    var(--blue-700)
+  );
+
+  border-radius: 16px;
+}
+
+.dialog-trophy {
+  width: 32px;
+  height: 32px;
+
+  color: var(--color-trophy);
+}
+
+.dialog-score-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+
+  color: var(--blue-300);
+}
+
+.dialog-score-value {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+
+  font-variant-numeric: tabular-nums;
+
+  color: #ffffff;
+}
+
+/* ========================================
+   RESUMEN DE CAPTURAS
+======================================== */
+
+.capture-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.capture-total {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.capture-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+  color: var(--color-muted);
+}
+
+.capture-total-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+
+  font-size: 36px;
+  font-weight: 700;
+
+  color: var(--color-text);
+}
+
+.capture-total-value span {
+  font-size: 11px;
+  font-weight: 400;
+
+  color: var(--color-muted);
+}
+
+/* ========================================
+   ULTIMO ANIMAL CAPTURADO
+======================================== */
+
+.last-capture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  min-width: 110px;
+  padding: 10px;
+
+  background-color: var(--blue-100);
+
+  border: 1px solid var(--blue-200);
+  border-radius: 12px;
+}
+
+.last-capture-animal {
+  width: 42px;
+  height: 42px;
+}
+
+.last-capture-name {
+  font-size: 11px;
+  font-weight: 600;
+
+  color: var(--color-text);
+}
+
+/* ========================================
+   ESTADISTICAS POR ANIMAL
+======================================== */
+
+.capture-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.capture-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+  padding: 12px;
+
+  background-color: var(--blue-50);
+
+  border: 1px solid var(--blue-200);
+  border-radius: 12px;
+}
+
+.capture-card-empty {
+  opacity: 0.55;
+}
+
+.capture-animal-icon {
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+}
+
+.capture-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.capture-count {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+
+  font-variant-numeric: tabular-nums;
+
+  color: var(--color-text);
+}
+
+.capture-name {
+  font-size: 10px;
+
+  color: var(--color-muted);
+}
+
+/* Desactivar animaciones de los animales
+   dentro del resumen */
+
+.game-over-dialog .food-character {
+  animation: none;
+}
+
+/* ========================================
+   BOTONES DEL DIALOGO
+======================================== */
+
+.dialog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dialog-actions .game-button {
+  width: 100%;
+}
+
+.button-neutral {
+  background-color: var(--blue-100);
+  color: var(--blue-700);
+}
+
+.button-neutral:hover:not(:disabled) {
+  background-color: var(--blue-200);
+}
+
+/* ========================================
+   PIE DEL DIALOGO
+======================================== */
+
+.dialog-footer {
+  padding-top: 12px;
+
+  border-top: 1px solid var(--color-border);
+
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-align: center;
+
+  color: var(--color-muted);
+}
+
+/* ========================================
+   DISPOSITIVOS MOVILES
+======================================== */
+
+@media (max-width: 480px) {
+
+  .game-over-dialog {
+    width: calc(100% - 24px);
+    border-radius: 18px;
+  }
+
+  .dialog-content {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .dialog-header h2 {
+    font-size: 22px;
+  }
+
+  .dialog-score {
+    padding: 16px;
+  }
+
+  .dialog-score-value {
+    font-size: 44px;
+  }
+
+  .capture-card {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .capture-animal-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .capture-count {
+    font-size: 22px;
+  }
+
+  .capture-name {
+    font-size: 10px;
+  }
+
+  .capture-label {
+    font-size: 9px;
+  }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .game-over-dialog[open] {
+    animation: none;
+  }
+}
