@@ -1,0 +1,96 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+>
+  <!-- Fondo azul pastel -->
+
+  <rect
+    width="64"
+    height="64"
+    rx="15"
+    fill="#DCEAF7"
+  />
+
+  <!-- Contorno de la serpiente -->
+
+  <path
+    d="M15 46
+       C15 55 43 55 43 42
+       C43 31 17 41 17 27
+       C17 16 29 13 40 18"
+    fill="none"
+    stroke="#476F51"
+    stroke-width="15"
+    stroke-linecap="round"
+  />
+
+  <!-- Cuerpo -->
+
+  <path
+    d="M15 46
+       C15 55 43 55 43 42
+       C43 31 17 41 17 27
+       C17 16 29 13 40 18"
+    fill="none"
+    stroke="#A9D59B"
+    stroke-width="11"
+    stroke-linecap="round"
+  />
+
+  <!-- Cabeza -->
+
+  <ellipse
+    cx="43"
+    cy="20"
+    rx="13"
+    ry="11"
+    fill="#A9D59B"
+    stroke="#476F51"
+    stroke-width="2"
+  />
+
+  <!-- Ojos -->
+
+  <ellipse
+    cx="45"
+    cy="15"
+    rx="4"
+    ry="4.5"
+    fill="#FFFFFF"
+  />
+
+  <circle
+    cx="46.5"
+    cy="15"
+    r="2"
+    fill="#243B53"
+  />
+
+  <ellipse
+    cx="45"
+    cy="25"
+    rx="4"
+    ry="4.5"
+    fill="#FFFFFF"
+  />
+
+  <circle
+    cx="46.5"
+    cy="25"
+    r="2"
+    fill="#243B53"
+  />
+
+  <!-- Lengua -->
+
+  <path
+    d="M56 20 H61
+       M61 20 L63 17
+       M61 20 L63 23"
+    stroke="#D77B89"
+    stroke-width="1.6"
+    fill="none"
+    stroke-linecap="round"
+  />
+
+</svg>
