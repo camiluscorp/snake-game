@@ -1,5 +1,6 @@
 import GameBoard from "./components/GameBoard";
 import MobileControls from "./components/MobileControls";
+import GameInstructions from "./components/GameInstructions";
 
 import { useSnakeGame } from "./hooks/useSnakeGame";
 import { useSwipe } from "./hooks/useSwipe";
@@ -122,6 +123,19 @@ function App() {
         </div>
 
       </section>
+
+      {/* Instrucciones del juego */}
+
+      <GameInstructions />
+
+      {/* Tablero con eventos táctiles */}
+
+      <div
+        className={`board-container ${
+          isPlaying ? "board-playing" : ""
+        }`}
+        {...swipeHandlers}
+      ></div>
 
       {/* Tablero con eventos táctiles */}
 
@@ -273,25 +287,7 @@ function App() {
         disabled={!isPlaying}
       />
 
-      {/* Instrucciones para computadoras */}
-
-      <section className="instructions-container">
-
-        <div className="keyboard-keys">
-          <kbd>←</kbd>
-          <kbd>↑</kbd>
-          <kbd>↓</kbd>
-          <kbd>→</kbd>
-        </div>
-
-        <p className="instructions">
-          Utiliza las flechas para moverte.
-          <br />
-          Presiona espacio para pausar o continuar.
-        </p>
-
-      </section>
-
+      
       {/* Pie de página */}
 
       <footer className="game-footer">

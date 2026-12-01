@@ -82,10 +82,7 @@ function MobileControls({
 
       </div>
 
-      <p className="mobile-instructions">
-        Utiliza los botones o desliza el dedo
-        sobre el tablero.
-      </p>
+      
     </section>
   );
 }
