@@ -1,0 +1,90 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  padding: 24px;
+}
+
+.game-title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #a3e635;
+  letter-spacing: 4px;
+  margin: 0;
+}
+
+.game-board {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #111c17;
+  border: 2px solid #22c55e;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 20px #22c55e30;
+}
+
+.cell {
+  border: 1px solid #ffffff08;
+  box-sizing: border-box;
+}
+
+.snake-head {
+  background-color: #a3e635;
+  border-radius: 4px;
+}
+
+.snake-body {
+  background-color: #22c55e;
+  border-radius: 3px;
+}
+
+.food {
+  background-color: #ef4444;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ef4444;
+}
+
+.score {
+  font-size: 22px;
+  font-weight: bold;
+  color: #a3e635;
+}
+
+.game-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.game-button {
+  background-color: #22c55e;
+  color: #0b0f0d;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.game-button:hover {
+  background-color: #a3e635;
+}
+
+.game-over {
+  color: #ef4444;
+  font-size: 28px;
+  margin: 0;
+}
+
+.instructions {
+  color: #94a3b8;
+  font-size: 14px;
+  text-align: center;
+}
