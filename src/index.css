@@ -1,10 +1,93 @@
 :root {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #ffffff;
-  background-color: #0b0f0d;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  color: #243b53;
+  background-color: #f5f8fc;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* ========================================
+     PALETA MONOCROMATICA AZUL
+  ======================================== */
+
+  --blue-50: #f5f8fc;
+  --blue-100: #eaf1f8;
+  --blue-200: #dceaf7;
+  --blue-300: #c5dbef;
+  --blue-400: #a8c8e5;
+  --blue-500: #87aed2;
+  --blue-600: #648eb5;
+  --blue-700: #486d91;
+  --blue-800: #344e68;
+  --blue-900: #243b53;
+
+  /* ========================================
+     COLORES SEMANTICOS GENERALES
+  ======================================== */
+
+  --color-background: var(--blue-50);
+  --color-surface: #ffffff;
+
+  --color-primary: var(--blue-500);
+  --color-primary-hover: var(--blue-400);
+  --color-secondary: var(--blue-400);
+
+  --color-snake-head: var(--blue-600);
+  --color-food: var(--blue-800);
+
+  --color-board: var(--blue-100);
+  --color-grid: var(--blue-200);
+
+  --color-text: var(--blue-900);
+  --color-muted: var(--blue-700);
+  --color-border: var(--blue-200);
+
+  --color-score-card: var(--blue-100);
+  --color-speed-card: var(--blue-200);
+
+  --color-button-secondary: var(--blue-100);
+  --color-button-secondary-hover: var(--blue-200);
+
+  --color-overlay: rgba(245, 248, 252, 0.94);
+  --color-shadow: rgba(36, 59, 83, 0.08);
+
+  /* ========================================
+     SUCCESS - INICIAR Y CONTINUAR
+  ======================================== */
+
+  --color-success: #c5e7d0;
+  --color-success-hover: #addbbd;
+  --color-success-text: #256343;
+
+  /* ========================================
+     WARNING - PAUSAR
+  ======================================== */
+
+  --color-warning: #fce8b2;
+  --color-warning-hover: #f5d991;
+  --color-warning-text: #85621c;
+
+  /* ========================================
+     DANGER - REINICIAR Y GAME OVER
+  ======================================== */
+
+  --color-danger: #f4cdd0;
+  --color-danger-hover: #edb7bd;
+  --color-danger-text: #963f49;
+
+  --color-game-over: var(--color-danger-text);
+
+  /* ========================================
+     PUNTUACION
+  ======================================== */
+
+  --color-score-background: var(--blue-900);
+  --color-score-gradient: var(--blue-700);
+  --color-score-value: #ffffff;
+  --color-score-label: var(--blue-300);
+  --color-trophy: #fce8b2;
 }
 
 * {
@@ -22,9 +105,20 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 24px 16px;
 }
 
 button {
   font-family: inherit;
   cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--blue-600);
+  outline-offset: 4px;
+}
+
+::selection {
+  background-color: var(--blue-300);
+  color: var(--color-text);
 }

@@ -1,90 +1,764 @@
+/* ========================================
+   CONTENEDOR PRINCIPAL
+======================================== */
+
 .app {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
+
   width: 100%;
   max-width: 480px;
-  margin: auto;
-  padding: 24px;
+  padding: 28px;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+
+  box-shadow:
+    0 12px 40px var(--color-shadow),
+    0 2px 8px var(--color-shadow);
+}
+
+/* ========================================
+   ENCABEZADO
+======================================== */
+
+.game-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.game-brand {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 .game-title {
-  font-size: 32px;
-  font-weight: bold;
-  color: #a3e635;
-  letter-spacing: 4px;
   margin: 0;
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -2px;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.game-subtitle {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+/* ========================================
+   PANEL DE PUNTUACION
+======================================== */
+
+.game-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+
+  width: 100%;
+  padding: 20px;
+
+  background: linear-gradient(
+    135deg,
+    var(--color-score-background),
+    var(--color-score-gradient)
+  );
+
+  border-radius: 18px;
+
+  box-shadow: 0 6px 20px var(--color-shadow);
+}
+
+.score-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.score-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-trophy);
+
+  border-radius: 12px;
+}
+
+.score-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+.score-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.score-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--color-score-label);
+}
+
+.score-number {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.score-value {
+  display: inline-block;
+
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1px;
+
+  color: var(--color-score-value);
+  font-variant-numeric: tabular-nums;
+
+  animation: score-pop 0.3s ease-out;
+}
+
+.score-unit {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-score-label);
+}
+
+/* Animacion al incrementar puntos */
+
+@keyframes score-pop {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.15);
+    color: var(--color-trophy);
+  }
+
+  100% {
+    transform: scale(1);
+    color: var(--color-score-value);
+  }
+}
+
+/* ========================================
+   VELOCIDAD
+======================================== */
+
+.speed-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+
+  padding-left: 14px;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.speed-label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-score-label);
+}
+
+.speed-value {
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-score-value);
+  font-variant-numeric: tabular-nums;
+}
+
+.speed-unit {
+  font-size: 10px;
+  color: var(--color-score-label);
+}
+
+/* ========================================
+   TABLERO
+======================================== */
+
+.board-container {
+  position: relative;
+  width: 100%;
 }
 
 .game-board {
   display: grid;
   width: 100%;
   aspect-ratio: 1 / 1;
-  background-color: #111c17;
-  border: 2px solid #22c55e;
-  border-radius: 8px;
+
+  padding: 4px;
+  gap: 2px;
+
+  background-color: var(--color-board);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+
   overflow: hidden;
-  box-shadow: 0 0 20px #22c55e30;
 }
 
 .cell {
-  border: 1px solid #ffffff08;
-  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+
+  background-color: var(--color-grid);
+  border: none;
+  border-radius: 2px;
 }
 
 .snake-head {
-  background-color: #a3e635;
+  background-color: var(--color-snake-head);
   border-radius: 4px;
 }
 
 .snake-body {
-  background-color: #22c55e;
-  border-radius: 3px;
+  background-color: var(--color-secondary);
+  border-radius: 4px;
 }
 
 .food {
-  background-color: #ef4444;
+  background-color: var(--color-food);
   border-radius: 50%;
-  box-shadow: 0 0 8px #ef4444;
+  transform: scale(0.85);
 }
 
-.score {
-  font-size: 22px;
-  font-weight: bold;
-  color: #a3e635;
+/* ========================================
+   ESTADOS DEL JUEGO
+======================================== */
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: 12px;
+  padding: 24px;
+
+  background-color: var(--color-overlay);
+  backdrop-filter: blur(4px);
+
+  border-radius: 14px;
+  text-align: center;
 }
+
+.game-overlay h2 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: -0.5px;
+}
+
+.game-overlay p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.game-overlay .game-over {
+  color: var(--color-game-over);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* Puntuacion final */
+
+.final-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  padding: 14px 24px;
+  background-color: var(--blue-200);
+  border-radius: 12px;
+}
+
+.final-score-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.final-score-value {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   BOTONES GENERALES
+======================================== */
 
 .game-actions {
   display: flex;
-  justify-content: center;
   gap: 12px;
   width: 100%;
 }
 
 .game-button {
-  background-color: #22c55e;
-  color: #0b0f0d;
+  flex: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 48px;
+  padding: 14px 16px;
+
   border: none;
-  border-radius: 8px;
-  padding: 12px 24px;
-  font-size: 16px;
-  font-weight: bold;
-  transition: background-color 0.2s;
+  border-radius: 12px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.game-button:hover {
-  background-color: #a3e635;
+.game-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--color-shadow);
 }
 
-.game-over {
-  color: #ef4444;
-  font-size: 28px;
-  margin: 0;
+.game-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.game-button:disabled {
+  background-color: var(--blue-100);
+  color: var(--color-muted);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-icon {
+  font-size: 17px;
+  line-height: 1;
+}
+
+/* ========================================
+   BOTON SUCCESS - VERDE
+======================================== */
+
+.button-success {
+  background-color: var(--color-success);
+  color: var(--color-success-text);
+}
+
+.button-success:hover:not(:disabled) {
+  background-color: var(--color-success-hover);
+}
+
+/* ========================================
+   BOTON WARNING - AMARILLO
+======================================== */
+
+.button-warning {
+  background-color: var(--color-warning);
+  color: var(--color-warning-text);
+}
+
+.button-warning:hover:not(:disabled) {
+  background-color: var(--color-warning-hover);
+}
+
+/* ========================================
+   BOTON DANGER - ROJO
+======================================== */
+
+.button-danger {
+  background-color: var(--color-danger);
+  color: var(--color-danger-text);
+}
+
+.button-danger:hover:not(:disabled) {
+  background-color: var(--color-danger-hover);
+}
+
+/* ========================================
+   INSTRUCCIONES
+======================================== */
+
+.instructions-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.keyboard-keys {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.keyboard-keys kbd {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 30px;
+  height: 28px;
+
+  background-color: var(--color-board);
+  color: var(--color-muted);
+
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+
+  font-family: inherit;
+  font-size: 15px;
 }
 
 .instructions {
-  color: #94a3b8;
-  font-size: 14px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--color-muted);
   text-align: center;
+}
+
+/* ========================================
+   PIE DE PAGINA
+======================================== */
+
+.game-footer {
+  width: 100%;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--color-border);
+
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* ========================================
+   DISEÑO RESPONSIVE
+======================================== */
+
+@media (max-width: 480px) {
+  .app {
+    padding: 18px;
+    gap: 16px;
+    border-radius: 18px;
+  }
+
+  .game-title {
+    font-size: 36px;
+  }
+
+  .game-info {
+    padding: 14px;
+    gap: 8px;
+  }
+
+  .score-content {
+    gap: 8px;
+  }
+
+  .score-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .score-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .score-value {
+    font-size: 32px;
+  }
+
+  .score-label {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .speed-content {
+    padding-left: 8px;
+  }
+
+  .speed-value {
+    font-size: 20px;
+  }
+
+  .speed-label {
+    font-size: 8px;
+  }
+
+  .game-button {
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  .game-overlay h2 {
+    font-size: 21px;
+  }
+
+  .game-board {
+    gap: 1px;
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .score-value {
+    animation: none;
+  }
+
+  .game-button {
+    transition: none;
+  }
+
+  .game-button:hover:not(:disabled),
+  .game-button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ========================================
+   INTERACCIONES TACTILES
+======================================== */
+
+.board-playing {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ========================================
+   CONTROLES MOVILES
+======================================== */
+
+.mobile-controls {
+  display: none;
+
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+}
+
+.mobile-controls-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* ========================================
+   MANDO DIRECCIONAL
+======================================== */
+
+.direction-pad {
+  display: grid;
+
+  grid-template-columns: repeat(3, 54px);
+  grid-template-rows: repeat(2, 54px);
+
+  grid-template-areas:
+    ". up ."
+    "left down right";
+
+  gap: 8px;
+}
+
+/* ========================================
+   BOTONES DIRECCIONALES
+======================================== */
+
+.direction-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 54px;
+  height: 54px;
+
+  padding: 0;
+
+  background-color: var(--blue-100);
+  color: var(--blue-800);
+
+  border: 1px solid var(--blue-200);
+  border-radius: 14px;
+
+  box-shadow: 0 3px 0 var(--blue-300);
+
+  cursor: pointer;
+
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+.direction-button svg {
+  width: 28px;
+  height: 28px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  pointer-events: none;
+}
+
+/* Posiciones dentro del mando */
+
+.direction-up {
+  grid-area: up;
+}
+
+.direction-left {
+  grid-area: left;
+}
+
+.direction-down {
+  grid-area: down;
+}
+
+.direction-right {
+  grid-area: right;
+}
+
+/* Efecto al presionar */
+
+.direction-button:active:not(:disabled) {
+  background-color: var(--blue-400);
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* Estado deshabilitado */
+
+.direction-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ========================================
+   INSTRUCCIONES MOVILES
+======================================== */
+
+.mobile-instructions {
+  max-width: 260px;
+
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* ========================================
+   DETECCION DE PANTALLAS TACTILES
+======================================== */
+
+@media (any-pointer: coarse), (max-width: 768px) {
+  .mobile-controls {
+    display: flex;
+  }
+}
+
+/* Ocultar instrucciones de teclado cuando
+   el dispositivo principal es táctil */
+
+@media (hover: none) and (pointer: coarse) {
+  .instructions-container {
+    display: none;
+  }
+}
+
+/* ========================================
+   AJUSTES PARA CELULARES
+======================================== */
+
+@media (max-width: 480px) {
+  #root {
+    padding: 12px 10px;
+    align-items: flex-start;
+  }
+
+  .app {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .game-header {
+    gap: 3px;
+  }
+
+  .game-title {
+    font-size: 34px;
+  }
+
+  .mobile-controls {
+    gap: 8px;
+  }
+
+  .game-footer {
+    padding-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .direction-button {
+    transition: none;
+  }
 }
