@@ -22,7 +22,8 @@ export type GameMode =
 
 export type GameScreen =
   | "menu"
-  | "game";
+  | "game"
+  | "high-scores";
 
 // Definición de una modalidad.
 

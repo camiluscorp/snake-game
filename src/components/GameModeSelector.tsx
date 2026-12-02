@@ -6,10 +6,12 @@ import type { GameMode } from "../types/game.types";
 
 interface GameModeSelectorProps {
   onSelectMode: (mode: GameMode) => void;
+  onShowHighScores: () => void;
 }
 
 function GameModeSelector({
   onSelectMode,
+  onShowHighScores,
 }: GameModeSelectorProps) {
 
   const [selectedMode, setSelectedMode] =
@@ -204,6 +206,69 @@ function GameModeSelector({
         <span aria-hidden="true">▶</span>
 
         Continuar al juego
+
+      </button>
+
+      {/* ========================================
+          ACCESO AL SALÓN DE LA FAMA
+      ======================================== */}
+
+      <button
+        type="button"
+        className="high-scores-menu-button"
+        onClick={onShowHighScores}
+      >
+
+        {/* Icono del trofeo */}
+
+        <div className="high-scores-menu-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M8 21h8" />
+            <path d="M12 17v4" />
+            <path d="M7 4h10v7a5 5 0 0 1-10 0Z" />
+            <path d="M7 6H3v2a4 4 0 0 0 4 4" />
+            <path d="M17 6h4v2a4 4 0 0 1-4 4" />
+          </svg>
+
+        </div>
+
+        {/* Información del ranking */}
+
+        <div className="high-scores-menu-content">
+
+          <span className="high-scores-menu-title">
+            Salón de la fama
+          </span>
+
+          <span className="high-scores-menu-description">
+            Descubre a los mejores jugadores
+          </span>
+
+        </div>
+
+        {/* Flecha de navegación */}
+
+        <svg
+          className="high-scores-menu-arrow"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 18l6-6-6-6" />
+        </svg>
 
       </button>
 

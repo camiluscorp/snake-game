@@ -69,7 +69,7 @@ function SnakeGame({
   // Determinar si se muestra el diálogo.
 
   const showGameOverDialog =
-    status === "gameover" &&
+    (status === "gameover" || status === "won") &&
     !dialogDismissed;
 
   // Controles mediante gestos táctiles.
@@ -509,6 +509,7 @@ function SnakeGame({
       <GameOverDialog
         open={showGameOverDialog}
         score={score}
+        mode={mode}
         onRestart={handleStartGame}
         onClose={handleCloseDialog}
       />

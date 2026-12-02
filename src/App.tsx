@@ -1,50 +1,104 @@
 import { useState } from "react";
 
-import GameModeSelector from "./components/GameModeSelector";
-import SnakeGame from "./components/SnakeGame";
+import GameModeSelector from
+  "./components/GameModeSelector";
 
-import type { GameMode } from "./types/game.types";
+import SnakeGame from
+  "./components/SnakeGame";
+
+import HighScores from
+  "./components/HighScores";
+
+import type {
+  GameMode,
+  GameScreen,
+} from "./types/game.types";
 
 import "./App.css";
 
 function App() {
 
-  // Modalidad seleccionada por el usuario.
+  // ========================================
+  // ESTADOS DE NAVEGACIÓN
+  // ========================================
+
+  const [screen, setScreen] =
+    useState<GameScreen>("menu");
 
   const [selectedMode, setSelectedMode] =
     useState<GameMode | null>(null);
 
-  // Seleccionar una modalidad.
+  // ========================================
+  // SELECCIONAR MODALIDAD
+  // ========================================
 
   const handleSelectMode = (mode: GameMode) => {
+
     setSelectedMode(mode);
+
+    setScreen("game");
+
   };
 
-  // Regresar al menú principal.
+  // ========================================
+  // REGRESAR AL MENÚ
+  // ========================================
 
   const handleBackToMenu = () => {
+
     setSelectedMode(null);
+
+    setScreen("menu");
+
   };
 
-  // Mostrar el menú principal.
+  // ========================================
+  // MOSTRAR RÉCORDS
+  // ========================================
 
-  if (selectedMode === null) {
+  const handleShowHighScores = () => {
+
+    setScreen("high-scores");
+
+  };
+
+  // ========================================
+  // PANTALLA DE RÉCORDS
+  // ========================================
+
+  if (screen === "high-scores") {
 
     return (
-      <GameModeSelector
-        onSelectMode={handleSelectMode}
+      <HighScores
+        onBackToMenu={handleBackToMenu}
       />
     );
 
   }
 
-  // Mostrar el juego con la modalidad seleccionada.
+  // ========================================
+  // PANTALLA DEL JUEGO
+  // ========================================
+
+  if (screen === "game" && selectedMode) {
+
+    return (
+      <SnakeGame
+        mode={selectedMode}
+        onBackToMenu={handleBackToMenu}
+      />
+    );
+
+  }
+
+  // ========================================
+  // MENÚ PRINCIPAL
+  // ========================================
 
   return (
-    <SnakeGame
-      key={selectedMode}
-      mode={selectedMode}
-      onBackToMenu={handleBackToMenu}
+    <GameModeSelector
+      onSelectMode={handleSelectMode}
+      onShowHighScores={handleShowHighScores}
     />
   );
 

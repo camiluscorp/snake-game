@@ -305,6 +305,24 @@ export function useSnakeGame(
       event: KeyboardEvent
     ) => {
 
+      const target = event.target;
+
+      if (
+        target instanceof HTMLElement &&
+        (
+          target.closest(
+            "input, textarea, select, button, dialog"
+          ) ||
+          target.isContentEditable
+        )
+      ) {
+        return;
+      }
+
+      if (document.querySelector("dialog[open]")) {
+        return;
+      }
+
       switch (event.key) {
 
         case "ArrowUp":

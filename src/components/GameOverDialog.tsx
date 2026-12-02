@@ -1,13 +1,19 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { getFoodStatistics } from
   "../utils/food.utils";
 
+import type { GameMode } from
+  "../types/game.types";
+
 import Food from "./Food";
+
+import HighScoreForm from "./HighScoreForm";
 
 interface GameOverDialogProps {
   open: boolean;
   score: number;
+  mode: GameMode;
   onRestart: () => void;
   onClose: () => void;
 }
@@ -15,6 +21,7 @@ interface GameOverDialogProps {
 function GameOverDialog({
   open,
   score,
+  mode,
   onRestart,
   onClose,
 }: GameOverDialogProps) {
@@ -22,11 +29,18 @@ function GameOverDialog({
   const dialogRef =
     useRef<HTMLDialogElement>(null);
 
+  const [savingRecord, setSavingRecord] =
+    useState(false);
+
   const {
     totalAnimals,
     animals,
     lastAnimal,
   } = getFoodStatistics(score);
+
+  // ========================================
+  // CONTROL DEL DIÁLOGO
+  // ========================================
 
   useEffect(() => {
 
@@ -52,8 +66,13 @@ function GameOverDialog({
       className="game-over-dialog"
       aria-labelledby="game-over-title"
       onCancel={(event) => {
+
         event.preventDefault();
-        onClose();
+
+        if (!savingRecord) {
+          onClose();
+        }
+
       }}
     >
 
@@ -224,6 +243,18 @@ function GameOverDialog({
 
         </section>
 
+        {/* ========================================
+            FORMULARIO DE REGISTRO DE RÉCORDS
+        ======================================== */}
+
+        {open && (
+          <HighScoreForm
+            score={score}
+            mode={mode}
+            onSavingChange={setSavingRecord}
+          />
+        )}
+
         {/* Botones */}
 
         <div className="dialog-actions">
@@ -232,6 +263,7 @@ function GameOverDialog({
             type="button"
             className="game-button button-success"
             onClick={onRestart}
+            disabled={savingRecord}
           >
             <span
               className="button-icon"
@@ -248,6 +280,7 @@ function GameOverDialog({
             type="button"
             className="game-button button-neutral"
             onClick={onClose}
+            disabled={savingRecord}
           >
             Cerrar
           </button>
