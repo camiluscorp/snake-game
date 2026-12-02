@@ -18,6 +18,7 @@ import type {
   Position,
   Direction,
   GameStatus,
+  GameMode,
 } from "../types/game.types";
 
 import {
@@ -25,9 +26,11 @@ import {
   isSamePosition,
   isWallCollision,
   isSelfCollision,
+  wrapPosition,
 } from "../utils/game.utils";
 
-// Estado general del juego
+// Estado general del juego.
+
 interface GameState {
   snake: Position[];
   food: Position | null;
@@ -35,56 +38,74 @@ interface GameState {
   status: GameStatus;
 }
 
-// Generar el estado inicial del juego
+// Generar el estado inicial.
+
 function createInitialState(
   status: GameStatus = "idle"
 ): GameState {
+
   return {
     snake: INITIAL_SNAKE,
     food: generateFood(INITIAL_SNAKE),
     score: 0,
     status,
   };
+
 }
 
-// Custom Hook
-export function useSnakeGame() {
+// Custom Hook del juego.
 
-  // Estado del juego
+export function useSnakeGame(
+  mode: GameMode = "classic"
+) {
+
   const [game, setGame] = useState<GameState>(
     () => createInitialState()
   );
 
-  // Dirección actual
+  // Dirección actual de la serpiente.
+
   const directionRef = useRef<Direction>(
     INITIAL_DIRECTION
   );
 
-  // Próxima dirección
+  // Próxima dirección.
+
   const nextDirectionRef = useRef<Direction>(
     INITIAL_DIRECTION
   );
 
-  // Bloqueo de múltiples giros
+  // Evitar múltiples giros en un movimiento.
+
   const turnLockedRef = useRef(false);
 
-  // Calcular la velocidad del juego
+  // Calcular la velocidad según la puntuación.
+
   const speed = Math.max(
     MIN_SPEED,
     INITIAL_SPEED -
-      (game.score / POINTS_PER_FOOD) * SPEED_INCREMENT
+      (game.score / POINTS_PER_FOOD) *
+      SPEED_INCREMENT
   );
 
-  // Iniciar o reiniciar el juego
+  // Iniciar o reiniciar la partida.
+
   const startGame = useCallback(() => {
+
     directionRef.current = INITIAL_DIRECTION;
+
     nextDirectionRef.current = INITIAL_DIRECTION;
+
     turnLockedRef.current = false;
 
-    setGame(createInitialState("playing"));
+    setGame(
+      createInitialState("playing")
+    );
+
   }, []);
 
-  // Cambiar la dirección de la serpiente
+  // Cambiar la dirección de la serpiente.
+
   const changeDirection = useCallback(
     (newDirection: Direction) => {
 
@@ -98,7 +119,6 @@ export function useSnakeGame() {
 
       const current = directionRef.current;
 
-      // Evitar giros de 180 grados
       const isOpposite =
         newDirection.x === -current.x &&
         newDirection.y === -current.y;
@@ -108,36 +128,44 @@ export function useSnakeGame() {
       }
 
       nextDirectionRef.current = newDirection;
+
       turnLockedRef.current = true;
+
     },
     [game.status]
   );
 
-  // Pausar o continuar el juego
+  // Pausar o continuar la partida.
+
   const togglePause = useCallback(() => {
+
     setGame((previous) => {
 
       if (previous.status === "playing") {
+
         return {
           ...previous,
           status: "paused",
         };
+
       }
 
       if (previous.status === "paused") {
+
         return {
           ...previous,
           status: "playing",
         };
+
       }
 
       return previous;
+
     });
+
   }, []);
 
-  // ==========================================
-  // MOVIMIENTO AUTOMÁTICO DE LA SERPIENTE
-  // ==========================================
+  // Ciclo principal del juego.
 
   useEffect(() => {
 
@@ -147,48 +175,94 @@ export function useSnakeGame() {
 
     const interval = window.setInterval(() => {
 
+      // Actualizar la dirección.
+
       const direction = nextDirectionRef.current;
 
       directionRef.current = direction;
+
       turnLockedRef.current = false;
 
-      // Obtener la cabeza actual
+      // Obtener la cabeza actual.
+
       const head = game.snake[0];
 
-      // Calcular la nueva posición
-      const newHead: Position = {
+      // Calcular la próxima posición.
+
+      let newHead: Position = {
         x: head.x + direction.x,
         y: head.y + direction.y,
       };
 
-      // Verificar si encontró comida
+      // ========================================
+      // VALIDAR MODALIDAD DEL JUEGO
+      // ========================================
+
+      if (mode === "classic") {
+
+        // Modo clásico:
+        // las paredes finalizan la partida.
+
+        if (isWallCollision(newHead)) {
+
+          setGame({
+            ...game,
+            status: "gameover",
+          });
+
+          return;
+
+        }
+
+      } else if (mode === "wrap") {
+
+        // Modo libre:
+        // atravesar las paredes del tablero.
+
+        newHead = wrapPosition(newHead);
+
+      }
+
+      // ========================================
+      // LÓGICA COMPARTIDA POR AMBOS MODOS
+      // ========================================
+
+      // Verificar si capturó un animal.
+
       const hasEaten =
         game.food !== null &&
         isSamePosition(newHead, game.food);
 
-      // Excluir la cola cuando no existe crecimiento
+      // Excluir la cola si la serpiente no crece.
+
       const bodyToCheck = hasEaten
         ? game.snake
         : game.snake.slice(0, -1);
 
-      // Verificar colisiones
-      if (
-        isWallCollision(newHead) ||
-        isSelfCollision(newHead, bodyToCheck)
-      ) {
+      // Detectar una colisión contra su cuerpo.
+
+      if (isSelfCollision(newHead, bodyToCheck)) {
+
         setGame({
           ...game,
           status: "gameover",
         });
 
         return;
+
       }
 
-      // Agregar la nueva cabeza
-      const newSnake = [newHead, ...game.snake];
+      // Actualizar el cuerpo de la serpiente.
 
-      // Movimiento sin consumir comida
+      const newSnake = [
+        newHead,
+        ...game.snake,
+      ];
+
+      // Movimiento normal sin capturar animales.
+
       if (!hasEaten) {
+
         newSnake.pop();
 
         setGame({
@@ -197,12 +271,15 @@ export function useSnakeGame() {
         });
 
         return;
+
       }
 
-      // Generar una nueva comida
+      // Generar un nuevo animal.
+
       const newFood = generateFood(newSnake);
 
-      // Actualizar serpiente y puntuación
+      // Actualizar la puntuación.
+
       setGame({
         snake: newSnake,
         food: newFood,
@@ -212,22 +289,26 @@ export function useSnakeGame() {
 
     }, speed);
 
-    // Limpiar el temporizador
-    return () => window.clearInterval(interval);
+    // Limpiar el intervalo.
 
-  }, [game, speed]);
+    return () => {
+      window.clearInterval(interval);
+    };
 
-  // ==========================================
-  // PASO 18: EVENTOS DEL TECLADO
-  // ==========================================
+  }, [game, speed, mode]);
+
+  // Eventos del teclado.
 
   useEffect(() => {
 
-    const handleKeyDown = (event: KeyboardEvent) => {
+    const handleKeyDown = (
+      event: KeyboardEvent
+    ) => {
 
       switch (event.key) {
 
         case "ArrowUp":
+
           event.preventDefault();
 
           changeDirection({
@@ -238,6 +319,7 @@ export function useSnakeGame() {
           break;
 
         case "ArrowDown":
+
           event.preventDefault();
 
           changeDirection({
@@ -248,6 +330,7 @@ export function useSnakeGame() {
           break;
 
         case "ArrowLeft":
+
           event.preventDefault();
 
           changeDirection({
@@ -258,6 +341,7 @@ export function useSnakeGame() {
           break;
 
         case "ArrowRight":
+
           event.preventDefault();
 
           changeDirection({
@@ -268,6 +352,7 @@ export function useSnakeGame() {
           break;
 
         case " ":
+
           event.preventDefault();
 
           if (!event.repeat) {
@@ -275,34 +360,36 @@ export function useSnakeGame() {
           }
 
           break;
+
       }
+
     };
 
-    // Registrar el evento del teclado
     window.addEventListener(
       "keydown",
       handleKeyDown
     );
 
-    // Eliminar el evento al desmontar el componente
     return () => {
+
       window.removeEventListener(
         "keydown",
         handleKeyDown
       );
+
     };
 
   }, [changeDirection, togglePause]);
 
-  // ==========================================
-  // PROPIEDADES Y FUNCIONES DEL CUSTOM HOOK
-  // ==========================================
+  // Exponer las funcionalidades del juego.
 
   return {
     ...game,
+    mode,
     speed,
     startGame,
     changeDirection,
     togglePause,
   };
+
 }
