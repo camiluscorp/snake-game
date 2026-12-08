@@ -44,3 +44,13 @@ export interface SaveHighScoreResult {
   id: string | null;
   message: string;
 }
+
+
+export type HighScoreDialogStatus =
+  | "idle"
+  | "checking"
+  | "qualified"
+  | "not-qualified"
+  | "saved"
+  | "skipped"
+  | "error";

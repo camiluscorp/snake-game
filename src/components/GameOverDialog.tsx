@@ -8,7 +8,8 @@ import type { GameMode } from
 
 import Food from "./Food";
 
-import HighScoreForm from "./HighScoreForm";
+import HighScoreDialog from "./HighScoreDialog";
+import { isValidHighScore } from "../utils/high-score.utils";
 
 interface GameOverDialogProps {
   open: boolean;
@@ -18,10 +19,9 @@ interface GameOverDialogProps {
   onClose: () => void;
 }
 
-function GameOverDialog({
+function GameOverStatistics({
   open,
   score,
-  mode,
   onRestart,
   onClose,
 }: GameOverDialogProps) {
@@ -29,8 +29,6 @@ function GameOverDialog({
   const dialogRef =
     useRef<HTMLDialogElement>(null);
 
-  const [savingRecord, setSavingRecord] =
-    useState(false);
 
   const {
     totalAnimals,
@@ -69,9 +67,7 @@ function GameOverDialog({
 
         event.preventDefault();
 
-        if (!savingRecord) {
-          onClose();
-        }
+        onClose();
 
       }}
     >
@@ -243,18 +239,6 @@ function GameOverDialog({
 
         </section>
 
-        {/* ========================================
-            FORMULARIO DE REGISTRO DE RÉCORDS
-        ======================================== */}
-
-        {open && (
-          <HighScoreForm
-            score={score}
-            mode={mode}
-            onSavingChange={setSavingRecord}
-          />
-        )}
-
         {/* Botones */}
 
         <div className="dialog-actions">
@@ -263,7 +247,6 @@ function GameOverDialog({
             type="button"
             className="game-button button-success"
             onClick={onRestart}
-            disabled={savingRecord}
           >
             <span
               className="button-icon"
@@ -280,7 +263,6 @@ function GameOverDialog({
             type="button"
             className="game-button button-neutral"
             onClick={onClose}
-            disabled={savingRecord}
           >
             Cerrar
           </button>
@@ -295,6 +277,23 @@ function GameOverDialog({
 
     </dialog>
   );
+}
+
+function GameOverFlow(props: GameOverDialogProps) {
+  const [showStatistics, setShowStatistics] = useState(
+    () => !isValidHighScore(props.score)
+  );
+
+  if (!showStatistics) {
+    return <HighScoreDialog score={props.score} mode={props.mode}
+      onContinue={() => setShowStatistics(true)} />;
+  }
+
+  return <GameOverStatistics {...props} />;
+}
+
+function GameOverDialog(props: GameOverDialogProps) {
+  return props.open ? <GameOverFlow {...props} /> : null;
 }
 
 export default GameOverDialog;
