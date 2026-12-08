@@ -3551,3 +3551,33 @@
   }
 
 }
+/* ========================================
+   DIÁLOGO EXCLUSIVO DE RÉCORDS
+======================================== */
+.record-dialog .record-trophy {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #fbf3dd;
+  color: #85621c;
+  border: 1px solid #e9d6a0;
+}
+.record-trophy svg { width: 44px; height: 44px; }
+.record-dialog .dialog-header h2 { color: #85621c; }
+.record-dialog .high-score-form { width: 100%; }
+.record-dialog .game-button { width: 100%; flex: none; }
+.record-dialog .record-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+  color: var(--color-text);
+}
+.record-confirm p { margin: 0; font-size: 13px; color: var(--color-muted); }
+@media (max-width: 480px) {
+  .record-dialog .record-trophy { width: 60px; height: 60px; }
+  .record-trophy svg { width: 36px; height: 36px; }
+}
